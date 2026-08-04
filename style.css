@@ -1,0 +1,61 @@
+
+        body {
+            font-family: 'Press Start 2P', monospace;
+            background-color: #fce7f3;
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        /* Styling Kanvas Pixel Art */
+        canvas {
+            image-rendering: pixelated;
+            border: 4px solid #f472b6;
+            box-shadow: 0 6px 0 #db2777, 0 10px 15px rgba(219, 39, 119, 0.3);
+            background-color: #fff0f6;
+        }
+
+        /* Efek Tombol Retro Gamepad */
+        .psp-btn {
+            background: linear-gradient(145deg, #fbcfe8, #f472b6);
+            border: 3px solid #db2777;
+            box-shadow: 0 4px 0 #be185d;
+            transition: all 0.05s ease;
+            color: #831843;
+            text-shadow: 1px 1px 0px #fbcfe8;
+        }
+
+        .psp-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #be185d;
+            background: #f472b6;
+        }
+
+        .psp-btn-action {
+            background: linear-gradient(145deg, #f472b6, #ec4899);
+            border: 3px solid #be185d;
+            box-shadow: 0 4px 0 #9d174d;
+            color: #ffffff;
+            text-shadow: 1px 1px 0px #831843;
+        }
+
+        .psp-btn-action:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #9d174d;
+            background: #ec4899;
+        }
+
+        /* Sakura Canvas Overlay untuk Kelopak Bunga */
+        #sakura-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .game-container {
+            z-index: 10;
+        }
