@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Sakura Pixel Tetris</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+
+<link rel="stylesheet"
+href="style.css">
+
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-1 sm:p-4 bg-pink-100 overflow-x-hidden">
+
+    <!-- Canvas Background Kelopak Sakura -->
+    <canvas id="sakura-bg"></canvas>
+
+    <!-- Container Utama App -->
+    <div class="game-container w-full max-w-4xl flex flex-col items-center">
+        
+        <!-- Header Game -->
+        <header class="text-center mb-1 sm:mb-2">
+            <h1 class="text-base sm:text-2xl font-bold text-pink-600 drop-shadow-[0_2px_0_#ffffff] tracking-wider">
+                🌸 SAKURA TETRIS 🌸
+            </h1>
+        </header>
+
+        <!-- Layout Utama: [TETRIS BOARD + INFO] di Kiri/Tengah | [SEMUA KONTROL] di Kanan -->
+        <div class="w-full flex flex-row items-center justify-center gap-2 sm:gap-4 px-1 max-w-full">
+
+            <!-- 1. AREA UTAMA: BOARD TETRIS & INFO KANANNYA -->
+            <div class="flex flex-row items-start bg-white/80 backdrop-blur-md p-2 sm:p-4 rounded-2xl border-2 sm:border-4 border-pink-300 shadow-xl gap-2 sm:gap-3">
+                
+                <!-- Kanvas Utama Game Tetris -->
+                <div class="relative">
+                    <canvas id="tetris"
+width="200"
+height="400"
+class="w-[150px] h-[300px] sm:w-[230px] sm:h-[460px] rounded-lg object-contain"></canvas>
+                    
+                    <!-- Overlay Game Over / Pause -->
+                    <div id="game-overlay" class="hidden absolute inset-0 bg-pink-900/85 rounded-lg flex flex-col items-center justify-center p-2 text-center z-20">
+                        <h2 id="overlay-title" class="text-xs sm:text-lg text-pink-200 mb-2">GAME OVER</h2>
+                        <p id="overlay-score" class="text-[9px] sm:text-xs text-white mb-3">Skor: 0</p>
+                        <button id="btn-restart" class="psp-btn-action px-3 py-1.5 rounded-xl text-[9px] sm:text-xs">MAIN LAGI</button>
+                    </div>
+                </div>
+
+                <!-- Panel Info Ringkas (Skor, Level, Next, Hold) -->
+                <div class="flex flex-col justify-between h-[300px] sm:h-[460px] w-12 sm:w-24 gap-1 sm:gap-2">
+                    <!-- Skor -->
+                    <div class="bg-pink-50 p-1 sm:p-2 rounded-xl border border-pink-300 text-center">
+                        <div class="text-[6px] sm:text-[8px] text-pink-500 mb-0.5">SKOR</div>
+                        <div id="score" class="text-[9px] sm:text-xs text-pink-700 font-bold truncate">0</div>
+                    </div>
+
+                    <!-- Level -->
+                    <div class="bg-pink-50 p-1 sm:p-2 rounded-xl border border-pink-300 text-center">
+                        <div class="text-[6px] sm:text-[8px] text-pink-500 mb-0.5">LEVEL</div>
+                        <div id="level" class="text-[9px] sm:text-xs text-pink-700 font-bold">1</div>
+                    </div>
+
+                    <!-- Next Piece -->
+                    <div class="bg-pink-50 p-1 sm:p-2 rounded-xl border border-pink-300 text-center flex flex-col items-center">
+                        <div class="text-[6px] sm:text-[8px] text-pink-500 mb-0.5">NEXT</div>
+                        <canvas id="next" width="50" height="50" class="bg-white border border-pink-200 rounded-lg sm:w-[70px] sm:h-[70px]"></canvas>
+                    </div>
+
+                    <!-- Hold Piece -->
+                    <div class="bg-pink-50 p-1 sm:p-2 rounded-xl border border-pink-300 text-center flex flex-col items-center">
+                        <div class="text-[6px] sm:text-[8px] text-pink-500 mb-0.5">HOLD</div>
+                        <canvas id="hold" width="50" height="50" class="bg-white border border-pink-200 rounded-lg sm:w-[70px] sm:h-[70px]"></canvas>
+                    </div>
+
+                    <!-- Pause & Suara Small Buttons -->
+                    <div class="flex flex-col gap-1 w-full mt-auto">
+                        <button id="ctrl-pause" class="psp-btn text-[6px] sm:text-[8px] py-1 rounded-lg w-full">PAUSE</button>
+                        <button id="ctrl-sound" class="psp-btn text-[6px] sm:text-[8px] py-1 rounded-lg w-full">🔊 ON</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 2. PANEL KONTROL LENGKAP DI SAMPLING KANAN -->
+            <div class="flex flex-col items-center justify-between h-[300px] sm:h-[460px] bg-white/70 backdrop-blur-md p-2 rounded-2xl border-2 sm:border-4 border-pink-300 shadow-lg w-[110px] sm:min-w-[160px]">
+                
+                <div class="text-[7px] sm:text-[9px] text-pink-500 font-bold text-center border-b border-pink-200 pb-1 w-full">
+                    KONTROL
+                </div>
+
+                <!-- D-Pad Arah Navigasi -->
+                <div class="grid grid-cols-3 gap-1 w-20 h-20 sm:w-32 sm:h-32 p-1 bg-pink-200/50 rounded-full border border-pink-300 items-center justify-items-center my-auto">
+                    <div></div>
+                    <button id="ctrl-up" class="psp-btn w-6 h-6 sm:w-9 sm:h-9 rounded-t-lg flex items-center justify-center text-xs sm:text-base">▲</button>
+                    <div></div>
+                    <button id="ctrl-left" class="psp-btn w-6 h-6 sm:w-9 sm:h-9 rounded-l-lg flex items-center justify-center text-xs sm:text-base">◄</button>
+                    <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-pink-300/40"></div>
+                    <button id="ctrl-right" class="psp-btn w-6 h-6 sm:w-9 sm:h-9 rounded-r-lg flex items-center justify-center text-xs sm:text-base">►</button>
+                    <div></div>
+                    <button id="ctrl-down" class="psp-btn w-7 h-7 sm:w-9 sm:h-9 rounded-b-lg flex items-center justify-center text-xs sm:text-base">▼</button>
+                    <div></div>
+                </div>
+
+                <!-- Tombol Aksi Rotasi (CW & CCW) -->
+                <div class="flex gap-2 w-full justify-center my-1">
+                    <button id="ctrl-rotate-ccw" class="psp-btn-action flex-1 py-2 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold" title="Putar Kiri">↺</button>
+                    <button id="ctrl-rotate-cw" class="psp-btn-action flex-1 py-2 rounded-xl flex items-center justify-center text-xs sm:text-sm font-bold" title="Putar Kanan">↻</button>
+                </div>
+
+                <!-- Tombol Fitur Tambahan (Hold & Hard Drop) -->
+                <div class="flex flex-col gap-1.5 w-full">
+                    <button id="ctrl-hold" class="psp-btn-action w-full py-1.5 rounded-xl text-[8px] sm:text-[10px] font-bold">
+                        📦 HOLD
+                    </button>
+                    <button id="ctrl-drop" class="psp-btn-action w-full py-2 rounded-xl text-[8px] sm:text-[10px] font-bold bg-gradient-to-r from-pink-500 to-rose-500">
+                        ⚡ HARD DROP
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Petunjuk Keyboard Desktop -->
+        <div class="hidden lg:block text-[8px] text-pink-400 text-center leading-relaxed mt-2">
+            Keyboard: ◄ ► (Jalan) | ▲/Z/X (Putar) | ▼ (Turun) | SPACE (Jatuh Cepat) | C (Hold)
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
